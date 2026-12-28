@@ -4,9 +4,28 @@
 
 **Independent prototype for interactive manual curation of metagenome-assembled genomes (MAGs).**
 
+[![Python](https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white)](https://www.python.org/) [![Dash](https://img.shields.io/badge/Dash-interactive_app-008DE4)](https://dash.plotly.com/) [![Plotly](https://img.shields.io/badge/Plotly-visualization-3F4F75?logo=plotly&logoColor=white)](https://plotly.com/) [![SQLite](https://img.shields.io/badge/SQLite-history-003B57?logo=sqlite&logoColor=white)](https://sqlite.org/) [![HMMER](https://img.shields.io/badge/HMMER-marker_search-444444)](http://hmmer.org/)
+
+**Project focus:** marker-based MAG quality estimation, interactive contig review, undoable curation history and exports. Validation remains limited to the documented sample and bins.
+
 MAGNET-Q is a Python/Dash prototype for exploring manual MAG curation. It estimates bin completeness and contamination from marker genes, provides an estimated view of the effect of removing contigs before validation, keeps an undoable SQLite history, and supports exports.
 
 > This project is an independent exploration. It is not a replacement for, copy of, or implementation of MAGNET (LABGeM/Genoscope); the author does not claim knowledge of MAGNET's code.
+
+## Architecture
+
+```mermaid
+flowchart TD
+  A[Assembly FASTA + MAG bins] --> B[Input preparation]
+  C[Marker HMMs + cutoffs] --> D[Marker detection<br/>Prodigal · HMMER]
+  B --> D
+  D --> E[Completeness / contamination estimates]
+  E --> F[Dash curation interface]
+  F --> G[Contig keep / remove decisions]
+  G --> H[(SQLite undo history)]
+  G --> I[Before / after reports and exports]
+  I --> J[External validation<br/>CheckM / CheckM2]
+```
 
 ## Data
 

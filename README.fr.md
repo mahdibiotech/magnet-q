@@ -4,7 +4,26 @@
 
 Prototype indépendant (Python/Dash) pour explorer la curation manuelle de génomes assemblés par métagénomique (MAGs). Il estime rapidement la complétude et la contamination d’un bin à partir de gènes marqueurs, permet d’examiner l’effet estimé du retrait de contigs avant validation, conserve un historique annulable dans SQLite et propose des exports.
 
+[![Python](https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white)](https://www.python.org/) [![Dash](https://img.shields.io/badge/Dash-application_interactive-008DE4)](https://dash.plotly.com/) [![Plotly](https://img.shields.io/badge/Plotly-visualisation-3F4F75?logo=plotly&logoColor=white)](https://plotly.com/) [![SQLite](https://img.shields.io/badge/SQLite-historique-003B57?logo=sqlite&logoColor=white)](https://sqlite.org/) [![HMMER](https://img.shields.io/badge/HMMER-recherche_de_marqueurs-444444)](http://hmmer.org/)
+
+**Positionnement :** estimation de qualité de MAG par marqueurs, revue interactive des contigs, historique de curation annulable et exports. La validation reste limitée à l’échantillon et aux bins documentés.
+
 > Il s’agit d’une exploration indépendante : ce dépôt n’est ni un remplacement ni une copie de MAGNET (LABGeM/Genoscope). L’auteur ne prétend pas connaître le code de MAGNET.
+
+## Architecture
+
+```mermaid
+flowchart TD
+  A[Assemblage FASTA + bins MAG] --> B[Préparation des entrées]
+  C[Profils HMM + seuils] --> D[Détection des marqueurs<br/>Prodigal · HMMER]
+  B --> D
+  D --> E[Estimation complétude / contamination]
+  E --> F[Interface Dash de curation]
+  F --> G[Décisions conserver / retirer les contigs]
+  G --> H[(Historique SQLite annulable)]
+  G --> I[Rapports avant / après et exports]
+  I --> J[Validation externe<br/>CheckM / CheckM2]
+```
 
 ## Données
 
